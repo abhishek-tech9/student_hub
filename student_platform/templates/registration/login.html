@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <style>
+        .login-container { max-width: 400px; margin: 80px auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); padding: 32px; }
+        h2 { text-align: center; color: #2d3a4b; margin-bottom: 24px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; color: #4a5568; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 1rem; }
+        button { width: 100%; background: linear-gradient(135deg, #6a82fb 0%, #fc5c7d 100%); color: #fff; border: none; border-radius: 6px; padding: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .errorlist { color: #fc5c7d; margin-bottom: 10px; }
+        .helptext { color: #718096; font-size: 0.95rem; }
+        @media (max-width: 500px) { .login-container { padding: 12px; } }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        {% if form.errors %}
+            <div class="errorlist">Invalid username or password.</div>
+        {% endif %}
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="form-group">
+                <label for="id_password">Password</label>
+                {{ form.password }}
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <div style="text-align:center;margin-top:16px;">
+            Don't have an account? <a href="/register/">Register</a><br>
+            <a href="/profile/">View/Edit Profile</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post Gig</title>
+</head>
+<body>
+<h1>Post New Gig</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Title: <input name="title" required></p>
+    <p>Description: <textarea name="description" required></textarea></p>
+    <p>Due Date: <input type="date" name="due_date"></p>
+    <button type="submit">Post Gig</button>
+</form>
+</body>
+</html>

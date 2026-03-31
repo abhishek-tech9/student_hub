@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Gigs</title>
+</head>
+<body>
+<h1>My Gigs</h1>
+<ul>
+{% for gig in gigs %}
+<li>{{ gig.title }} - {{ gig.description }} - Due {{ gig.due_date }}</li>
+{% empty %}
+<p>No gigs</p>
+{% endfor %}
+</ul>
+<a href="/assignments/post_gig/">Post New</a>
+</body>
+</html>
